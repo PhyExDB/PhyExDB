@@ -26,10 +26,3 @@ export async function useUserOrThrowError(): Promise<Ref<UserDetail>> {
     return user.value
   })
 }
-
-/**
- * Hook to get the current user session.
- */
-export async function getUser(): Promise<UserDetail | null> {
-  return (await useUser()).value
-}

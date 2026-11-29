@@ -26,11 +26,13 @@ export default defineEventHandler(async (event) => {
     },
   })
 
-  return {
+  const comment: ExperimentComment = {
     ...result,
+    upvotesCount: 0,
     userHasVoted: false,
     children: [],
-  } as ExperimentComment
+  }
+  return comment
 })
 
 defineRouteMeta({

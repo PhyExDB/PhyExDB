@@ -1,5 +1,6 @@
 import { Window } from "happy-dom"
 import createDOMPurify from "dompurify"
+import type { WindowLike } from "dompurify"
 
 /**
  * Creates a DOMPurify instance using a virtual DOM window provided by Happy DOM.
@@ -11,7 +12,7 @@ export function createDomPurify() {
   const happyDomWindow = new Window()
 
   // Cast Happy DOM's `Window` to the required `WindowLike` type
-  return createDOMPurify(happyDomWindow)
+  return createDOMPurify(happyDomWindow as unknown as WindowLike)
 }
 
 /**
