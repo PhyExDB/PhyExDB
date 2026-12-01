@@ -24,7 +24,7 @@ export default class UserSeed extends Seed {
       data: {
         password: this.passwordHash,
         providerId: "credential",
-        accountId: uuidv4(),
+        accountId: user.id,
         id: uuidv4(),
         user: {
           create: {

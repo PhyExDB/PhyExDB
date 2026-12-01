@@ -41,7 +41,7 @@ watch(
 )
 
 const comments = defineModel<Record<string, string>>("comments", {
-  default: {},
+  default: () => ({}),
 })
 
 const attributesWithoutDuration = computed(() => {

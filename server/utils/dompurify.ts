@@ -1,18 +1,16 @@
-import { Window } from "happy-dom"
+import { JSDOM } from "jsdom"
 import createDOMPurify from "dompurify"
 import type { WindowLike } from "dompurify"
 
 /**
- * Creates a DOMPurify instance using a virtual DOM window provided by Happy DOM.
+ * Creates a DOMPurify instance using a virtual DOM window provided by jsdom.
  *
  * @returns {DOMPurify} A DOMPurify instance configured to use the virtual DOM window.
  */
 export function createDomPurify() {
-  // Create a virtual DOM window using Happy DOM
-  const happyDomWindow = new Window()
-
-  // Cast Happy DOM's `Window` to the required `WindowLike` type
-  return createDOMPurify(happyDomWindow as unknown as WindowLike)
+  // happy-dom 21 lets <script> through DOMPurify; jsdom is the DOM DOMPurify supports on the server
+  const window = new JSDOM("").window
+  return createDOMPurify(window as unknown as WindowLike)
 }
 
 /**
@@ -20,7 +18,7 @@ export function createDomPurify() {
   *
   * This function uses DOMPurify to clean the provided HTML string, ensuring that
   * it is safe to use in a web application. It leverages a virtual DOM window
-  * created with Happy DOM to perform the sanitization.
+  * created with jsdom to perform the sanitization.
   *
   * @param {string} html - The HTML string to be sanitized.
   * @returns {string} - The sanitized HTML string.
