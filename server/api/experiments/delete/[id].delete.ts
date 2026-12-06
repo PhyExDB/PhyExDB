@@ -1,3 +1,5 @@
+import { notifyOwnerAboutForeignChange } from "~~/server/utils/notifyOwner"
+
 export default defineEventHandler(async (event) => {
   const where = getIdPrismaWhereClause(event)
 
@@ -9,11 +11,16 @@ export default defineEventHandler(async (event) => {
     throw createError({ status: 404, message: "Experiment to delete not found" })
   }
 
-  await authorize(event, experimentAbilities.delete, experiment)
+  const user = await authorize(event, experimentAbilities.delete, experiment)
+  if (!user) {
+    throw createError({ statusCode: 401, statusMessage: "Not logged in" })
+  }
 
   await prisma.experiment.delete({
     where,
   })
+
+  await notifyOwnerAboutForeignChange(experiment, user, "deleted")
 
   return setResponseStatus(event, 204)
 })
