@@ -29,7 +29,7 @@ export default defineEventHandler(async (event) => {
   )
 
   await notifyOwnerAboutForeignChange(experiment, user, "edited")
-  
+
   const sanitizedExperimentData = {
     ...updatedExperimentData,
     sections: updatedExperimentData.sections.map(section => ({
