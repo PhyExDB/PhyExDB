@@ -14,7 +14,12 @@ const emit = defineEmits<{
 }>()
 
 const user = await useUser()
-const canChangeRole = computed(() => user.value?.id !== props.id)
+const isSuperuser = computed(() => user.value?.role === "SUPERUSER")
+const targetIsPrivileged = computed(() => props.role === "ADMIN" || props.role === "SUPERUSER")
+// Superusers may change everyone else; admins only users/moderators
+const canChangeRole = computed(() =>
+  user.value?.id !== props.id && (isSuperuser.value || !targetIsPrivileged.value),
+)
 
 const position = ref<UserRole>(props.role)
 
@@ -79,9 +84,14 @@ async function updateRole(newVal: string) {
           <DropdownMenuRadioItem value="MODERATOR">
             Moderator
           </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="ADMIN">
-            Admin
-          </DropdownMenuRadioItem>
+          <template v-if="isSuperuser">
+            <DropdownMenuRadioItem value="ADMIN">
+              Admin
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="SUPERUSER">
+              Superuser
+            </DropdownMenuRadioItem>
+          </template>
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

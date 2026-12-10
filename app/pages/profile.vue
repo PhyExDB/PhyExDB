@@ -563,7 +563,7 @@ function getErrorMessage(e: unknown, fallback = "Ungültiger Code"): string {
 
     <!-- Admin Actions -->
     <Card
-      v-if="user.role === 'ADMIN'"
+      v-if="user.role === 'ADMIN' || user.role === 'SUPERUSER'"
       class="mt-4"
     >
       <CardContent class="p-6">
