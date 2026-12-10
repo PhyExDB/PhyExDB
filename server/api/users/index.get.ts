@@ -20,6 +20,9 @@ export default defineEventHandler(async (event) => {
     if ("moderator".includes(search.toLowerCase())) {
       roleFilter.push({ role: "MODERATOR" })
     }
+    if ("superuser".includes(search.toLowerCase())) {
+      roleFilter.push({ role: "SUPERUSER" })
+    }
     if ("administrator".includes(search.toLowerCase())) {
       roleFilter.push({ role: "ADMIN" })
     }

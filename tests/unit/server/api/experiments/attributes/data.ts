@@ -51,11 +51,12 @@ export const lists = [
     order: index,
     id: uuidv4(),
     slug: slugify(attribute.name),
-    values: attribute.values.map((value) => {
+    values: attribute.values.map((value, valueIndex) => {
       return {
         id: uuidv4(),
         value: value,
         slug: slugify(value),
+        order: valueIndex,
       }
     }),
   }

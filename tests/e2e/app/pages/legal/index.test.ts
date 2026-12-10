@@ -44,8 +44,8 @@ test.describe("Legal Page", () => {
       await page.locator("#name").fill(newTitle)
       // await page.locator("#text").getByText("Inhalt").fill(newContent)
       const editor = page.locator(".ProseMirror")
-      editor.click()
-      editor.fill(newContent)
+      await editor.click()
+      await editor.fill(newContent)
       await page.getByRole("button", { name: "Speichern" }).scrollIntoViewIfNeeded()
       await page.getByRole("button", { name: "Speichern" }).click()
 
@@ -71,8 +71,8 @@ test.describe("Legal Page", () => {
 
       await page.locator("#name").fill(newTitle)
       const editor = page.locator(".ProseMirror")
-      editor.click()
-      editor.fill(newContent)
+      await editor.click()
+      await editor.fill(newContent)
       await page.getByRole("button", { name: "Speichern" }).scrollIntoViewIfNeeded()
       await page.getByRole("button", { name: "Speichern" }).click()
 
@@ -88,8 +88,8 @@ test.describe("Legal Page", () => {
 
       await page.locator("#name").fill(newTitle2)
       const editor2 = page.locator(".ProseMirror")
-      editor2.click()
-      editor2.fill(newContent2)
+      await editor2.click()
+      await editor2.fill(newContent2)
       await page.getByRole("button", { name: "Speichern" }).scrollIntoViewIfNeeded()
       await page.getByRole("button", { name: "Speichern" }).click()
 
@@ -115,8 +115,8 @@ test.describe("Legal Page", () => {
 
       await page.locator("#name").fill(newTitle)
       const editor = page.locator(".ProseMirror")
-      editor.click()
-      editor.fill(newContent)
+      await editor.click()
+      await editor.fill(newContent)
       await page.getByRole("button", { name: "Speichern" }).scrollIntoViewIfNeeded()
       await page.getByRole("button", { name: "Speichern" }).click()
 
@@ -130,8 +130,8 @@ test.describe("Legal Page", () => {
       const newContent2 = `test2 content ${uuidv4()}`
 
       const editor2 = page.locator(".ProseMirror")
-      editor2.click()
-      editor2.fill(newContent2)
+      await editor2.click()
+      await editor2.fill(newContent2)
       await page.getByRole("button", { name: "Speichern" }).scrollIntoViewIfNeeded()
       await page.getByRole("button", { name: "Speichern" }).click()
 

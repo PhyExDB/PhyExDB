@@ -4,6 +4,7 @@
  */
 import { vi, it, expect } from "vitest"
 import { enableResponse } from "./data"
+import type { Endpoint } from "~~/tests/helpers/utils"
 import { users } from "~~/tests/helpers/auth"
 
 /**

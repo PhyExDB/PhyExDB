@@ -1,4 +1,7 @@
 {
   // https://nuxt.com/docs/guide/concepts/typescript
   "extends": "./.nuxt/tsconfig.json",
+  // server/ and tests/unit/ are checked with server/tsconfig.json, where the server auto-imports apply.
+  // nuxt.config.ts is left out: tsc hits its depth limit on nitro.rollupConfig (TS2589); nuxt validates it at build time.
+  "exclude": ["server", "tests/unit", "nuxt.config.ts", "dist", ".output", "node_modules"]
 }

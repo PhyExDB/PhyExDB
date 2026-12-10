@@ -9,6 +9,8 @@ export const useAuth = () => {
   const client = createAuthClient({
     plugins: [adminClient()],
     baseURL: url.origin,
+    // with an absolute baseURL, useFetch no longer forwards cookies during SSR on its own
+    fetchOptions: { headers: useRequestHeaders(["cookie"]) },
   })
 
   const session = client.useSession(useFetch)

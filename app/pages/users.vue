@@ -6,7 +6,7 @@ import RoleDropdown from "~/components/AdminUserTable/role-dropdown.vue"
 import DropdownAction from "~/components/AdminUserTable/actions.vue"
 import Email from "~/components/user/Email.vue"
 
-authorize(userAbilities.getAll)
+authorizePage(userAbilities.getAll)
 const user = await useUser()
 
 const { page, pageSize } = getRequestPageMeta()

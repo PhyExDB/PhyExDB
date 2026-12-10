@@ -259,9 +259,9 @@ function insertMathFormula() {
               type="button"
               variant="outline"
               class="btn aspect-square"
-              :class="{ 'btn-active': editor.isActive('link') }"
-              :disabled="!editor.can().chain().focus().unsetLink().run()"
-              @click="editor.chain().focus().unsetLink().run()"
+              :class="{ 'btn-active': editor?.isActive('link') }"
+              :disabled="!editor?.can().chain().focus().unsetLink().run()"
+              @click="editor?.chain().focus().unsetLink().run()"
             >
               <Icon name="heroicons:link-slash" />
             </Button>
@@ -288,8 +288,8 @@ function insertMathFormula() {
                 type="button"
                 variant="outline"
                 class="btn aspect-square"
-                :class="{ 'btn-active': editor.isActive('heading', { level: heading.level }) }"
-                @click="editor.chain().focus().toggleHeading({ level: heading.level }).run()"
+                :class="{ 'btn-active': editor?.isActive('heading', { level: heading.level }) }"
+                @click="editor?.chain().focus().toggleHeading({ level: heading.level }).run()"
               >
                 {{ heading.label }}
               </Button>
@@ -302,8 +302,8 @@ function insertMathFormula() {
               type="button"
               variant="outline"
               class="btn"
-              :class="{ 'btn-active': editor.isActive('bulletList') }"
-              @click="editor.chain().focus().toggleBulletList().run()"
+              :class="{ 'btn-active': editor?.isActive('bulletList') }"
+              @click="editor?.chain().focus().toggleBulletList().run()"
             >
               • List
             </Button>
@@ -311,8 +311,8 @@ function insertMathFormula() {
               type="button"
               variant="outline"
               class="btn"
-              :class="{ 'btn-active': editor.isActive('orderedList') }"
-              @click="editor.chain().focus().toggleOrderedList().run()"
+              :class="{ 'btn-active': editor?.isActive('orderedList') }"
+              @click="editor?.chain().focus().toggleOrderedList().run()"
             >
               1. List
             </Button>
@@ -334,8 +334,8 @@ function insertMathFormula() {
               type="button"
               variant="outline"
               class="btn"
-              :disabled="!editor.can().chain().focus().undo().run()"
-              @click="editor.chain().focus().undo().run()"
+              :disabled="!editor?.can().chain().focus().undo().run()"
+              @click="editor?.chain().focus().undo().run()"
             >
               <Icon name="heroicons:arrow-uturn-left" />
               Undo
@@ -344,8 +344,8 @@ function insertMathFormula() {
               type="button"
               variant="outline"
               class="btn"
-              :disabled="!editor.can().chain().focus().redo().run()"
-              @click="editor.chain().focus().redo().run()"
+              :disabled="!editor?.can().chain().focus().redo().run()"
+              @click="editor?.chain().focus().redo().run()"
             >
               <Icon name="heroicons:arrow-uturn-right" />
               Redo

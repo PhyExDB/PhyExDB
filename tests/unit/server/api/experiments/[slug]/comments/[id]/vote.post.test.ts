@@ -1,4 +1,4 @@
-import { describe, expectTypeOf, vi } from "vitest"
+import { describe, expectTypeOf, it, vi } from "vitest"
 import type { CommentVote } from "@prisma/client"
 import { users } from "~~/tests/helpers/auth"
 import type { EndpointResult } from "~~/tests/helpers/utils"
