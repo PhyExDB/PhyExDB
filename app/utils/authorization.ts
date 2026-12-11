@@ -1,5 +1,5 @@
 import { useUser } from "./auth"
-import type { Ability, UserAbility } from "~~/shared/utils/auth"
+import type { Ability } from "~~/shared/utils/auth"
 import { evaluateAbility } from "~~/shared/utils/auth"
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -7,7 +7,7 @@ import { evaluateAbility } from "~~/shared/utils/auth"
 /**
  * Redirect if not logged in or not authorized.
  */
-export async function authorize<T extends any[]>(
+export async function authorizePage<T extends any[]>(
   ability: Ability<T>,
   ...param: T
 ): Promise<Ref<UserDetail | null>> {
@@ -19,18 +19,6 @@ export async function authorize<T extends any[]>(
     throw showError({ statusCode: 403, statusMessage: "Not authorized" })
   }
   return user
-}
-
-/**
- * Authorizes a user based on the provided UserAbility and parameters.
- * Can't be used with abillities allowing guests to prevent the strengthening of requirements.
- */
-export async function authorizeUser<T extends any[]>(
-  ability: UserAbility<T>,
-  ...param: T
-): Promise<Ref<UserDetail>> {
-  await authorize(ability, ...param)
-  return useUserOrThrowError()
 }
 
 /**

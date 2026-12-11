@@ -121,7 +121,7 @@ export default defineEventHandler(async (event) => {
     favoriteIds = userFavorites.map(f => f.experimentId)
   }
 
-  const items = experiments.map((experiment) => {
+  const items: ExperimentList[] = experiments.map((experiment) => {
     const mapped = mapExperimentToList(experiment)
 
     return {

@@ -24,7 +24,6 @@ export default defineEventHandler(async (event) => {
 
   /* eslint-disable @typescript-eslint/no-invalid-void-type */
   // Using event.$fetch forwards headers like Authorization
-  // @ts-expect-error: Excessive stack depth
   return await event.$fetch("/api/files/" + deletedUserFile.fileId, {
     method: "DELETE",
   }) satisfies void

@@ -3,6 +3,7 @@ import { getSlugOrIdPrismaWhereClause, untilSlugUnique } from "~~/server/utils/p
 import slugify from "~~/server/utils/slugify"
 import { experimentAbilities } from "~~/shared/utils/abilities"
 import { authorize } from "~~/server/utils/authorization"
+import { notifyOwnerAboutForeignChange } from "~~/server/utils/notifyOwner"
 
 export default defineEventHandler(async (event) => {
   const experiment = await prisma.experiment.findFirst({
@@ -14,7 +15,10 @@ export default defineEventHandler(async (event) => {
     throw createError({ status: 404, message: "Experiment not found!" })
   }
 
-  await authorize(event, experimentAbilities.put, experiment)
+  const user = await authorize(event, experimentAbilities.put, experiment)
+  if (!user) {
+    throw createError({ statusCode: 401, statusMessage: "Not logged in" })
+  }
 
   const sections = await $fetch("/api/experiments/sections")
   const attributes = await $fetch("/api/experiments/attributes")
@@ -111,6 +115,8 @@ export default defineEventHandler(async (event) => {
     },
     slugify(sanitizedExperimentData.name),
   )
+
+  await notifyOwnerAboutForeignChange(updatedExperiment, user, "edited")
 
   return mapExperimentToDetail(updatedExperiment)
 })

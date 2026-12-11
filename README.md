@@ -82,6 +82,16 @@ docker compose down -v
 
 The `-v` flag deletes the volumes, which contain the database data and the public data files (e.g. uploaded images).
 
+#### Database Migrations
+
+Pending migrations and seeds run automatically when the app starts (`server/plugins/migrate-and-seed.ts`). After deploying a new version, check the logs:
+
+```bash
+docker compose logs phyexdb | grep -i migration
+```
+
+They should show `The following migration(s) have been applied: ...` or `No pending migrations to apply`. If a migration fails, the app still starts and logs `Error running migrations`; fix the cause and restart the container.
+
 ### GitHub Action Builds
 
 The application is built and deployed to GitHub Packages on every push to the `main` branch. The image is tagged with `latest` and can be pulled from GitHub Packages. On every push to a pull request, the image is tagged with `pr-[PR-number]` and can be pulled from GitHub Packages.

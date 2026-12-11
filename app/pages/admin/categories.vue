@@ -8,7 +8,7 @@ definePageMeta({
   description: "Verwalte die Kategorien für Experimente",
 })
 
-authorize(experimentAttributeAbilities.getAll)
+authorizePage(experimentAttributeAbilities.getAll)
 
 const { toast } = useToast()
 const { data: attributes, refresh } = await useFetch("/api/experiments/attributes")
@@ -201,7 +201,8 @@ async function addValue(attributeId: string) {
 
 async function deleteValue(slug: string) {
   try {
-    await $fetch(`/api/experiments/attributes/values/${slug}`, {
+    // the template string also matches values/reorder (PUT only), so name the route to get DELETE typed
+    await $fetch(`/api/experiments/attributes/values/${slug}` as "/api/experiments/attributes/values/:slug", {
       method: "DELETE",
     })
     await refresh()

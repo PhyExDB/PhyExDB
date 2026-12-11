@@ -1,4 +1,4 @@
-import { describe, expectTypeOf } from "vitest"
+import { describe, expectTypeOf, it } from "vitest"
 import { v4 as uuidv4 } from "uuid"
 import { detail } from "./data"
 import { users } from "~~/tests/helpers/auth"

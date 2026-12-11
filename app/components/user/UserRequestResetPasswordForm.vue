@@ -15,7 +15,7 @@ const onSubmit = form.handleSubmit(async (values) => {
   if (loading.value) return
   loading.value = true
 
-  const { error } = await useAuth().client.forgetPassword({
+  const { error } = await useAuth().client.requestPasswordReset({
     email: values.email,
     redirectTo: "/reset-password",
   })

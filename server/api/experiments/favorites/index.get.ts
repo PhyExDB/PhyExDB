@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
   })
 
   return favorites.map((favorite) => {
-    const mapped = mapExperimentToList(favorite.experiment as ExperimentIncorrectList)
+    const mapped = mapExperimentToList(favorite.experiment)
     return {
       ...mapped,
       isFavorited: true,
