@@ -14,7 +14,7 @@ export async function notifyOwnerAboutForeignChange(
       type: "SYSTEM",
       title: "Dein Versuch wurde geändert",
       message: `"${actor.name}" hat deinen Versuch "${experiment.name}" bearbeitet.`,
-      link: `/experiments/${experiment.slug}`,
+      link: `/experiments/${experiment.id}`,
     })
     return
   }

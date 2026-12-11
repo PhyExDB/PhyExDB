@@ -28,8 +28,6 @@ export default defineEventHandler(async (event) => {
     async body => (getExperimentSchema(sections, attributes)).parseAsync(body),
   )
 
-  await notifyOwnerAboutForeignChange(experiment, user, "edited")
-
   const sanitizedExperimentData = {
     ...updatedExperimentData,
     sections: updatedExperimentData.sections.map(section => ({
@@ -117,6 +115,8 @@ export default defineEventHandler(async (event) => {
     },
     slugify(sanitizedExperimentData.name),
   )
+
+  await notifyOwnerAboutForeignChange(updatedExperiment, user, "edited")
 
   return mapExperimentToDetail(updatedExperiment)
 })
