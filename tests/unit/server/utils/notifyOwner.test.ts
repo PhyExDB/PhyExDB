@@ -3,18 +3,18 @@ import { users } from "~~/tests/helpers/auth"
 import { notifyOwnerAboutForeignChange } from "~~/server/utils/notifyOwner"
 
 describe("notifyOwnerAboutForeignChange", () => {
-    const experiment = {    
-        id: "experiment-id",
-        slug: "my-experiment",
-        name: "Weinglas",
-        userId: users.user.id,
-    }
+  const experiment = {
+    id: "experiment-id",
+    slug: "my-experiment",
+    name: "Weinglas",
+    userId: users.user.id,
+  }
 
-    beforeEach(() => {
-        prisma.notification.create = vi.fn()
-    })
+  beforeEach(() => {
+    prisma.notification.create = vi.fn()
+  })
 
-    it("notifies the owner when somebody else edited the experiment", async () => {
+  it("notifies the owner when somebody else edited the experiment", async () => {
     await notifyOwnerAboutForeignChange(experiment, users.superuser, "edited")
 
     expect(prisma.notification.create).toHaveBeenCalledTimes(1)
@@ -52,5 +52,4 @@ describe("notifyOwnerAboutForeignChange", () => {
     await notifyOwnerAboutForeignChange({ ...experiment, userId: null }, users.superuser, action)
     expect(prisma.notification.create).not.toHaveBeenCalled()
   })
-
 })
